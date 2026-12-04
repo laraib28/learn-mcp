@@ -1,4 +1,4 @@
-Live MCP URL: `https://learn-mcp-step-01.<your-subdomain>.workers.dev/mcp` (replace after deploying)
+Live MCP URL: `Live MCP URL: https://learn-mcp-step-01.laraib28.workers.dev/mcp` (replace after deploying)
 
 # Step 01 notes
 
