@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  // The day this step was created, in UTC. No nodejs_compat flag is needed:
+  // Node.js compatibility is on by default for dates from 2026-08-04.
+  "compatibility_date": "2026-12-06",
+  // This step's own notes store, named learn-mcp-step-03-notes in your account.
+  // Local dev and tests use a simulated store instead.
+  "kv_namespaces": [{ "binding": "NOTES", "id": "e64e9ab887614dec9775563b0bef1207" }]
+}
