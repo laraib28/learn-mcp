@@ -52,11 +52,7 @@ For this server, that means the weekly-summary method should become a skill in s
 
 I connected "stockroom step3" in ChatGPT and selected only that plugin. It listed my one note, "Rizwan at Karachi Pharma", so the tools work there. In the / menu and the + menu I could not find the `summarize_notes` prompt or a way to attach a note as a resource (checked on 6 December 2026). Claude showed the prompt.
 
-## Not done yet in this step
-
-- Screenshots (`claude.png` and `chatgpt.png`), and an MCP Inspector check if I want to confirm the server shows resources.
-- The practice answers and the Reflection, which are mine to write.
-
+inspector-resource.png was taken against the live URL (https://learn-mcp-step-03.laraib28.workers.dev/mcp), not localhost.
 
 Practice: 1 B, 2 A, 3 D, 4 D, 5 D, 6 A, 7 B, 8 C, 9 B, 10 A (6/10)
 
