@@ -106,18 +106,12 @@ Sources: the MCP extension overview and specification (`2026-07-28`), the IETF d
 
 ## Practice
 
-Practice: TODO
+Practice: 1 A, 2 C, 3 D, 4 C, 5 D, 6 C, 7 A, 8 B, 9 C, 10 A (6/10)
 
 ## Reflection
 
-TODO: what I learned.
-
-TODO: what was hard and how I got past it.
-
-TODO: what I will learn next on my own.
-
-Practice: 1 A, 2 C, 3 D, 4 C, 5 D, 6 C, 7 A, 8 B, 9 C, 10 A (6/10)
-
 I learned how to build an MCP server with sign-in and use it in chat with authentication.
-I faced a problem with sign-in: the live form kept saying "Cannot continue" even though it worked locally. I found the cause in the logs with Claude Code (the CSRF origin check), fixed it and redeployed.
+
+I faced a problem with sign-in: the live form kept saying "Cannot continue" even though it worked locally. I reproduced it in a local browser with Claude Code, found the cause (the CSRF origin check), fixed it and redeployed.
+
 I will focus on my weak areas: lessons 18.3, 18.7 and 12.3.
