@@ -1,6 +1,8 @@
-https://learn-mcp-step-04.laraib28.workers.dev/mcp
+https://learn-mcp-step-04.laraib28.workers.dev (MCP endpoint: https://learn-mcp-step-04.laraib28.workers.dev/mcp)
 
 # Step 04 notes
+
+Dates in these notes are shown in UTC.
 
 ## Single sign-on (SSO) and the connector's sign-in
 
@@ -52,7 +54,7 @@ The company's token never reaches `/mcp`. It was made for our sign-in server, no
 4. The company's IT team registers our redirect address with its identity provider: `<BETTER_AUTH_URL>/api/auth/sso/callback/<providerId>` (OIDC) or `<BETTER_AUTH_URL>/api/auth/sso/saml2/sp/acs/<providerId>` (SAML).
 5. Staff connect the server from Claude or ChatGPT and choose "Sign in with your company".
 
-**Not done yet.** There is no sign-in page, company picker or consent page yet, so no browser journey above can run end to end. The tests cover everything up to the browser: registering, domain proof, the redirect to the identity provider (with PKCE), the callback and the membership and role rules. The mock identity provider in `test/sso.test.ts` answers the few requests Better Auth makes to it.
+**Not tested yet.** The sign-in, company picker and consent pages now exist, but I have not run the SSO journey above against a real identity provider. The tests cover registering, domain proof, the redirect to the identity provider (with PKCE), the callback and the membership and role rules. The mock identity provider in `test/sso.test.ts` answers the few requests Better Auth makes to it.
 
 Sources: Better Auth's SSO plugin docs, the field guide's SSO section (read through a summary, because the page text was cut off before that section, and the guide says that part was not built or run), and the package's own types.
 
@@ -94,3 +96,28 @@ Two more reasons not to build it now:
 - The ID-JAG specification is still an IETF Internet-Draft (version -06 when I read it), and the MCP extension quotes section numbers from an older one, so details may change.
 
 Sources: the MCP extension overview and specification (`2026-07-28`), the IETF draft `draft-ietf-oauth-identity-assertion-authz-grant`, of which I read the first part directly and the rest through a summary (so replay and scope rules in its processing section are not checked here), and the client matrix.
+
+## What went wrong: "Cannot continue" at live sign-in
+
+- **What happened.** The sign-in page passed the local tests but failed live. Every submit showed "Cannot continue: This form could not be checked".
+- **Cause.** The CSRF check requires the form's `Origin` header to be this server. The pages also sent `Referrer-Policy: no-referrer`, which makes the browser send `Origin: null` on a form submit, so the check refused every genuine sign-in. The tests had missed it because they set `Origin` by hand.
+- **Fix.** The pages now send `Referrer-Policy: same-origin` (`Origin: null` is still refused), and the test browser picks `Origin` the way a real browser does. Fixed in version `62ab248f`.
+- **Now.** A refused form writes a log line with a reason code, such as `csrf_origin_null`, and never a token, cookie or password. `npx wrangler tail learn-mcp-step-04` shows it.
+
+## Practice
+
+Practice: TODO
+
+## Reflection
+
+TODO: what I learned.
+
+TODO: what was hard and how I got past it.
+
+TODO: what I will learn next on my own.
+
+Practice: 1 A, 2 C, 3 D, 4 C, 5 D, 6 C, 7 A, 8 B, 9 C, 10 A (6/10)
+
+I learned how to build an MCP server with sign-in and use it in chat with authentication.
+I faced a problem with sign-in: the live form kept saying "Cannot continue" even though it worked locally. I found the cause in the logs with Claude Code (the CSRF origin check), fixed it and redeployed.
+I will focus on my weak areas: lessons 18.3, 18.7 and 12.3.
