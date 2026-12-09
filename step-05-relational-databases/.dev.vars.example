@@ -1,0 +1,11 @@
+# Copy to .dev.vars for local development. .dev.vars is git-ignored: never commit it.
+# Generate a real secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+# Local sign-in URL. Deployed, the BETTER_AUTH_URL in wrangler.jsonc is used instead.
+BETTER_AUTH_URL=http://localhost:8787
+# Identity provider addresses you have checked, comma separated (leave empty for none).
+TRUSTED_IDP_ORIGINS=
+
+# Neon connection string the Worker uses locally: your DEV branch, never the step-05 branch.
+# Paste it yourself and never commit it. Use sslmode=verify-full.
+DATABASE_URL=postgresql://stockroom_app:PASSWORD@HOST/DATABASE?sslmode=verify-full
