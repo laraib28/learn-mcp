@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "step-04",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "step-04-auth", "--", "--port", "8790", "--var", "BETTER_AUTH_URL:http://localhost:8790"],
+      "port": 8790
+    },
+    {
+      "name": "step-01",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "step-01-hello-world"],
+      "port": 8787
+    },
+    {
+      "name": "step-03",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "step-03-resources-and-prompts"],
+      "port": 8787
+    }
+  ]
+}
