@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  // Not the day this step was created: it is the newest date step 4's pinned tools support,
+  // because a newer runtime is blocked on the build machine.
+  // No nodejs_compat flag is needed:
+  // Node.js compatibility is on by default for dates from 2026-08-04.
+  "compatibility_date": "2026-12-06",
+  // Only the workers.dev address is public. Preview URLs would serve this same Worker (same
+  // database and secret) under hostnames that don't match the sign-in issuer, so they are off.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Better Auth imports Zod from "zod/v4" while our code imports "zod". Without this the bundle
+  // holds two copies and the Worker fails at startup with "ZodLazy is not a constructor".
+  "alias": { "zod/v4": "zod" },
+  // The public address of this Worker. Better Auth builds its issuer and the MCP resource
+  // identifier from it, so it must match the URL clients connect to. Not a secret.
+  // Locally, .dev.vars overrides it with http://localhost:8787.
+  // BETTER_AUTH_SECRET is a secret: it lives in .dev.vars locally and `wrangler secret put` when deployed.
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.laraib28.workers.dev",
+    // Identity provider addresses Stockroom has checked, comma separated, for example
+    // "https://acme.okta.com,https://login.microsoftonline.com". A company can only register a
+    // provider whose address is listed here. Empty means no company can use SSO yet.
+    "TRUSTED_IDP_ORIGINS": ""
+  },
+  // Hyperdrive keeps pooled connections to the Neon production branch open, so each request
+  // starts fast and Neon never runs out of connections. Its origin is the DIRECT host (no
+  // "-pooler") as the stockroom_app role, and query caching is OFF: a cache that cannot see the
+  // company setting could answer one company's query with another's rows. Create it once with
+  //   npx wrangler hyperdrive create learn-mcp-step-07 --caching-disabled --connection-string "<stockroom_app direct string>"
+  // and paste the ID it prints below. Local dev uses the dev branch instead: put
+  // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=<dev branch string> in .env.
+  //
+  // One config per database. HYPERDRIVE is the shared one. An enterprise company has its own,
+  // pointing at its own Neon project, made the same way (direct host, stockroom_app, no caching):
+  //   npx wrangler hyperdrive create learn-mcp-step-07-enterprise --caching-disabled --connection-string "<stockroom_app direct string>"
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "6162e656581b4ef3b25ecc4287803d3b" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "ea6eff1f298b41d0a2a8f65dc3da8042" }
+  ],
+  // A cached copy of each company's settings, under keys that start with the company
+  // (org:<orgId>:settings). Neon holds the real values.
+  // Keeps the Worker's logs in the dashboard, including which database each query used.
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "SETTINGS", "id": "bc484c17d559497cb6004ef6a9eaeedb" }],
+  // Better Auth's database: users, sessions and OAuth clients only, never business data.
+  // Local dev and tests use a simulated database. Its migrations are in migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "6760b4e3-1324-40e3-8297-093f976993e5",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
