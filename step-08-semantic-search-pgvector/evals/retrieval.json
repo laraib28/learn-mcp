@@ -1,0 +1,22 @@
+{
+  "description": "Twelve fixed questions, six per company: five the policies answer and one they don't. 'expect' is the document and line that must come back in the top three, or \"abstain\". Written in the user's own words, not the policies'. Lines count the title, the owner line and the blank line, so rule 1 is on line 4.",
+  "gates": {
+    "test": { "foundInTopThree": 10, "correctAbstentions": 2 },
+    "workers-ai": null
+  },
+  "questions": [
+    { "company": "brightline", "question": "Who has to give approval for a 15% discount before the quote goes out?", "expect": { "document": "discounts", "line": 5 } },
+    { "company": "brightline", "question": "How many days does a shop have to return unopened stock for a full refund?", "expect": { "document": "returns", "line": 4 } },
+    { "company": "brightline", "question": "Can I take back the chilled drinks we delivered yesterday?", "expect": { "document": "returns", "line": 6 } },
+    { "company": "brightline", "question": "What credit limit does a new account start with?", "expect": { "document": "credit-terms", "line": 6 } },
+    { "company": "brightline", "question": "What happens to new orders when an invoice is a week past due?", "expect": { "document": "credit-terms", "line": 7 } },
+    { "company": "brightline", "question": "Do you accept cryptocurrency as payment?", "expect": "abstain" },
+
+    { "company": "cedar-ridge", "question": "Can I offer a discount on sugar?", "expect": { "document": "discounts", "line": 7 } },
+    { "company": "cedar-ridge", "question": "Do customers get cash when they return something?", "expect": { "document": "returns", "line": 8 } },
+    { "company": "cedar-ridge", "question": "How quickly must a faulty opened item be reported?", "expect": { "document": "returns", "line": 5 } },
+    { "company": "cedar-ridge", "question": "How many orders must a new customer pay for on delivery?", "expect": { "document": "credit-terms", "line": 4 } },
+    { "company": "cedar-ridge", "question": "What credit limit does a customer start with?", "expect": { "document": "credit-terms", "line": 6 } },
+    { "company": "cedar-ridge", "question": "How many paid holidays do staff get each year?", "expect": "abstain" }
+  ]
+}

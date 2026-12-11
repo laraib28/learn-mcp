@@ -1,0 +1,31 @@
+# Step 08: typecheck and run every test, including the retrieval question set
+# (evals/retrieval.json) with the test embedder. The build fails if search finds fewer of the right
+# passages, or answers where it should abstain. No secrets, no network, no Cloudflare login.
+name: step-08
+
+on:
+  push:
+    paths: ["step-08-semantic-search-pgvector/**", ".github/workflows/step-08.yml"]
+  pull_request:
+    paths: ["step-08-semantic-search-pgvector/**", ".github/workflows/step-08.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Runs the unit tests, the cross-tenant tests and the retrieval eval (EMBEDDINGS=test).
+      - run: npm test
