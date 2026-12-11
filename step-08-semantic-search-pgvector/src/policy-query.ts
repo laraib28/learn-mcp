@@ -5,9 +5,11 @@ import type { EmbeddingMode } from "./embeddings";
 export const PASSAGE_LIMIT = 3;
 
 // The lowest similarity (1 - cosine distance) accepted, for each embedder. Below it, a search says
-// it found nothing close enough instead of offering the nearest wrong thing. Tuned on the
-// retrieval question set (evals/retrieval.json): see NOTES.md for how the number was chosen.
-export const POLICY_THRESHOLD: Record<EmbeddingMode, number> = { test: 0.3, "workers-ai": 0.5 };
+// it found nothing close enough instead of offering the nearest wrong thing.
+// workers-ai (bge-m3), tuned on evals/retrieval.json on 2026-12-12: the lowest score of an expected
+// passage was 0.623 and the highest score of a question that must abstain was 0.559, so 0.59 sits in
+// the middle of that gap (about 0.03 from each side: rerun npm run eval:retrieval after any policy change).
+export const POLICY_THRESHOLD: Record<EmbeddingMode, number> = { test: 0.3, "workers-ai": 0.59 };
 
 export type Passage = {
   document: string;

@@ -43,8 +43,8 @@
   // pointing at its own Neon project, made the same way (direct host, stockroom_app, no caching):
   //   npx wrangler hyperdrive create learn-mcp-step-08-enterprise --caching-disabled --connection-string "<stockroom_app direct string>"
   "hyperdrive": [
-    { "binding": "HYPERDRIVE", "id": "REPLACE_WITH_STEP_08_HYPERDRIVE_ID" },
-    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "REPLACE_WITH_STEP_08_ENTERPRISE_HYPERDRIVE_ID" }
+    { "binding": "HYPERDRIVE", "id": "cdc013f010c142b0b6227896f8551ff3" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "0146bcba5f3442e2be32b7957b39bfc9" }
   ],
   // A cached copy of each company's settings, under keys that start with the company
   // (org:<orgId>:settings). Neon holds the real values.

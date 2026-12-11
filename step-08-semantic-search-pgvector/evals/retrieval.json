@@ -2,7 +2,7 @@
   "description": "Twelve fixed questions, six per company: five the policies answer and one they don't. 'expect' is the document and line that must come back in the top three, or \"abstain\". Written in the user's own words, not the policies'. Lines count the title, the owner line and the blank line, so rule 1 is on line 4.",
   "gates": {
     "test": { "foundInTopThree": 10, "correctAbstentions": 2 },
-    "workers-ai": null
+    "workers-ai": { "foundInTopThree": 10, "correctAbstentions": 2 }
   },
   "questions": [
     { "company": "brightline", "question": "Who has to give approval for a 15% discount before the quote goes out?", "expect": { "document": "discounts", "line": 5 } },
