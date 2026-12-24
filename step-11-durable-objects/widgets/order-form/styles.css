@@ -1,0 +1,103 @@
+/* The order form's own rules. Colours, fonts, buttons and messages are in ../shared/base.css. */
+h1 {
+  margin: 0 0 8px;
+  font-size: var(--font-heading-sm-size, 15px);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+/* A group of fields, not a <form>: see OrderForm.tsx. */
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label,
+.label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.lines {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr 92px auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+
+.problem {
+  margin: 2px 0 0;
+  color: var(--danger);
+  font-size: 0.92em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: light-dark(#fff, #0b1020);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-weight: var(--font-weight-medium, 500);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tfoot td {
+  font-weight: var(--font-weight-semibold, 600);
+  border-bottom: 0;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.panel {
+  display: grid;
+  gap: 8px;
+}

@@ -1,0 +1,72 @@
+/* The sales chart's own rules. Colours, fonts and messages are in ../shared/base.css. */
+h1 {
+  margin: 0 0 2px;
+  font-size: var(--font-heading-sm-size, 15px);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.totals {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+/* One row per group: name, bar, figure. The bar is decoration; the name and figure carry the data. */
+.bars {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(80px, 34%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.track {
+  height: 14px;
+  border-radius: var(--border-radius-sm, 4px);
+  background: var(--head);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.count {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.foot {
+  margin: 10px 0 0;
+  color: var(--muted);
+}

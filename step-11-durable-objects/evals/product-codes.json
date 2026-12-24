@@ -1,0 +1,18 @@
+{
+  "description": "Three questions built from the pack sizes in product names. Meaning-search can blur them (a description says \"950 gram\", not \"950g\"); word-search matches them exactly. Used only by `npm run eval:retrieval -- --products` to decide whether hybrid search earns its place. expect is the product name.",
+  "company": "brightline",
+  "questions": [
+    {
+      "question": "950g",
+      "expect": "Black Tea 950g"
+    },
+    {
+      "question": "150g toothpaste",
+      "expect": "Toothpaste 150g"
+    },
+    {
+      "question": "pack of 12",
+      "expect": "Dishwash Bar (pack of 12)"
+    }
+  ]
+}
