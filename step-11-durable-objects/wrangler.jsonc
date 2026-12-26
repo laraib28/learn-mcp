@@ -19,7 +19,7 @@
   // Locally, .dev.vars overrides it with http://localhost:8787.
   // BETTER_AUTH_SECRET is a secret: it lives in .dev.vars locally and `wrangler secret put` when deployed.
   "vars": {
-    "BETTER_AUTH_URL": "https://learn-mcp-step-11.laraib28.workers.dev",
+    "BETTER_AUTH_URL": "https://learn-mcp-step-11.tabbassumlaraib.workers.dev",
     // Identity provider addresses Stockroom has checked, comma separated, for example
     // "https://acme.okta.com,https://login.microsoftonline.com". A company can only register a
     // provider whose address is listed here. Empty means no company can use SSO yet.
@@ -46,15 +46,15 @@
   // reuse step 10's. Replace them with the IDs the two create commands print. Until then a
   // deploy fails, which is safe, and local dev and tests don't use them.
   "hyperdrive": [
-    { "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" },
-    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "00000000000000000000000000000000" }
+    { "binding": "HYPERDRIVE", "id": "98303114cd1b4444a4b4efd35b3eedc7" },
+    { "binding": "HYPERDRIVE_ENTERPRISE", "id": "5126ef4a12fa4cf889a0fcb1edb39c6a" }
   ],
   // A cached copy of each company's settings, under keys that start with the company
   // (org:<orgId>:settings). Neon holds the real values.
   // Keeps the Worker's logs in the dashboard, including which database each query used.
   "observability": { "enabled": true },
   // Placeholder ID: create this step's own namespace (learn-mcp-step-11-settings) and paste its ID.
-  "kv_namespaces": [{ "binding": "SETTINGS", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "SETTINGS", "id": "ea4ed81fd7d542b59d7bb7aa50a100e9" }],
   // One UserState object per signed-in user in a company, named org:<orgId>:user:<userId> by
   // tenantObjectName() (src/tenant.ts) and reached only through userState() (src/user-state.ts).
   // It holds a draft order and a rate-limit counter, never business records (those stay in Neon).
@@ -69,7 +69,7 @@
       "binding": "DB",
       "database_name": "learn-mcp-step-11-auth",
       // Placeholder: create learn-mcp-step-11-auth and paste its ID here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f541d341-01ee-42f7-840b-51385d781ba2",
       "migrations_dir": "migrations"
     }
   ]
